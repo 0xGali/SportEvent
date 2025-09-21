@@ -17,7 +17,7 @@ import org.springframework.web.servlet.ModelAndView;
 public class UtilisateurController {
 
     @Autowired
-    private UtilisateurService service;
+    private UtilisateurService utilisateurService;
 
     @GetMapping("/")
     public String home(Model model) {
@@ -26,14 +26,14 @@ public class UtilisateurController {
 
     @GetMapping("/utilisateurs")
     public String viewUtilisateurs(Model model) {
-        Iterable<Utilisateur> listUtilisateurs = service.getUtilisateurs();
+        Iterable<Utilisateur> listUtilisateurs = utilisateurService.getUtilisateurs();
         model.addAttribute("utilisateurs", listUtilisateurs);
         return "utilisateurs";
     }
 
     @GetMapping("/utilisateur/{id}")
     public String viewUtilisateur(@PathVariable("id") final int id,Model model) {
-        Utilisateur utilisateur = service.getUtilisateur(id);
+        Utilisateur utilisateur = utilisateurService.getUtilisateur(id);
         model.addAttribute("utilisateur", utilisateur);
         return "utilisateur";
     }
@@ -46,9 +46,9 @@ public class UtilisateurController {
     }
 
     @PostMapping("/addUtilisateur")
-    public ModelAndView addEmployee(@ModelAttribute Utilisateur utilisateur) {
-        service.addUtilisateur(utilisateur);
-        return new ModelAndView("redirect:/");
+    public ModelAndView addUtilisateur(@ModelAttribute Utilisateur utilisateur) {
+        utilisateurService.addUtilisateur(utilisateur);
+        return new ModelAndView("redirect:/utilisateurs");
     }
 
 

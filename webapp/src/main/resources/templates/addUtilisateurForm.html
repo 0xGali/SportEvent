@@ -14,28 +14,21 @@
             <div>
                 <label for="firstNameInput">Prénom</label>
                 <input
-                        type="text" th:field="*{prenom}" class="form-control" id="firstNameInput"
+                        type="text" th:field="*{prenom}" id="firstNameInput"
                         aria-describedby="firstNameHelp" placeholder="Saisir le prénom"> <small
-                    id="firstNameHelp" class="form-text text-muted">Merci d'écrire le prénom de l'employée.</small>
+                    id="firstNameHelp">Merci d'écrire le prénom de l'utilisateur.</small>
             </div>
             <div>
                 <label for="lastNameInput">Nom</label>
                 <input
-                        type="text" th:field="*{nom}" class="form-control" id="lastNameInput"
+                        type="text" th:field="*{nom}" id="lastNameInput"
                 aria-describedby="lastNameHelp" placeholder="Saisir le Nom"> <small
-                    id="lastNameHelp" class="form-text text-muted">Merci d'écrire le nom de l'employée.</small>
+                    id="lastNameHelp">Merci d'écrire le nom de l'utilisateur.</small>
             </div>
             <button type="submit" class="btn btn-primary">Créer</button>
         </form>
     </div>
 
 </div>
-
-<!--<script
-        src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script
-        src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
-        integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
-        crossorigin="anonymous"></script>
-</body>/-->
+</body>
 </html>

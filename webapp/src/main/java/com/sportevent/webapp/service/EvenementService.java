@@ -19,4 +19,16 @@ public class EvenementService {
     public Evenement getEvenementById(int id) {
         return evenementProxy.getEvenement(id);
     }
+
+    public Evenement addEvenement(Evenement evenement) {
+        Evenement savedEvenement;
+
+        if (evenement.getId_event() == null) {
+            // If id is null, then it is a new employee.
+            savedEvenement = evenementProxy.createEvenement(evenement);
+        } else {
+            savedEvenement = evenementProxy.updateEvenement(evenement);
+        }
+        return savedEvenement;
+    }
 }

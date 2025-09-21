@@ -5,6 +5,7 @@ import com.sportevent.webapp.model.Evenement;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
@@ -56,6 +57,49 @@ public class EvenementProxy {
         );
 
         log.debug("Get Utilisateur call " + response.getStatusCode().toString());
+
+        return response.getBody();
+    }
+
+    /**
+     * Add a new Evenement
+     * @param e A new Evenement (without an id)
+     * @return The Evenement full filled (with an id)
+     */
+    public Evenement createEvenement(Evenement e) {
+        String baseApiUrl = props.getApiUrl();
+        String createEvenementUrl = baseApiUrl + "/addEvenement";
+
+        RestTemplate restTemplate = new RestTemplate();
+        HttpEntity<Evenement> request = new HttpEntity<Evenement>(e);
+        ResponseEntity<Evenement> response = restTemplate.exchange(
+                createEvenementUrl,
+                HttpMethod.POST,
+                request,
+                Evenement.class);
+
+        log.debug("Create Evenement call " + response.getStatusCode().toString());
+
+        return response.getBody();
+    }
+
+    /**
+     * Update an evenement - using the PUT HTTP Method.
+     * @param e Existing evenement to update
+     */
+    public Evenement updateEvenement(Evenement e) {
+        String baseApiUrl = props.getApiUrl();
+        String updateEvenementUrl = baseApiUrl + "/updateEvenement/" + e.getId_event();
+
+        RestTemplate restTemplate = new RestTemplate();
+        HttpEntity<Evenement> request = new HttpEntity<Evenement>(e);
+        ResponseEntity<Evenement> response = restTemplate.exchange(
+                updateEvenementUrl,
+                HttpMethod.PUT,
+                request,
+                Evenement.class);
+
+        log.debug("Update Evenement call " + response.getStatusCode().toString());
 
         return response.getBody();
     }

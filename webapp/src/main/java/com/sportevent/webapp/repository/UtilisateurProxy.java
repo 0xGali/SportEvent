@@ -90,12 +90,12 @@ public class UtilisateurProxy {
      */
     public Utilisateur updateUtilisateur(Utilisateur e) {
         String baseApiUrl = props.getApiUrl();
-        String updateEmployeeUrl = baseApiUrl + "/updateUtilisateur/" + e.getId_user();
+        String updateUtilisateurUrl = baseApiUrl + "/updateUtilisateur/" + e.getId_user();
 
         RestTemplate restTemplate = new RestTemplate();
         HttpEntity<Utilisateur> request = new HttpEntity<Utilisateur>(e);
         ResponseEntity<Utilisateur> response = restTemplate.exchange(
-                updateEmployeeUrl,
+                updateUtilisateurUrl,
                 HttpMethod.PUT,
                 request,
                 Utilisateur.class);

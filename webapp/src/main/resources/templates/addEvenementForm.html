@@ -1,17 +1,44 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html xmlns="http://www.w3.org/1999/xhml"
+      xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Ajout Utilisateur</title>
+    <title>Ajout d'un Evenement</title>
 </head>
 <body>
-<nav>
-    <div>
-        <a href="/">Retour à l'accueil</a>
-    </div>
-</nav>
 <div>
-    Bonjour
+
+    <h2>Ajout d'un nouvel Evenement</h2>
+    <div>
+        <form method="post"
+              th:action="@{/addEvenement}" th:object="${evenement}">
+            <div>
+                <label for="libelleInput">Libelle</label>
+                <input
+                        type="text" th:field="*{libelle}" id="libelleInput"
+                        aria-describedby="libelleHelp" placeholder="Rentrez l'intitulé"> <small
+                    id="libelleHelp">Merci d'écrire l'intitulé de l'évènement.</small>
+            </div>
+            <div>
+                <label for="dateInput">Date</label>
+                <input
+                        type="date" th:field="*{date_event_form}" id="dateInput"
+                        aria-describedby="lastNameHelp" placeholder="Saisir la Date"> <small
+                    id="dateHelp">Saisissez la date de l'évènement.</small>
+            </div>
+            <div>
+                <label for="arbitreInput">Arbitre</label>
+                <select th:field="*{arbitreId}" id="arbitreInput">
+                    <option value="">Selectionnez un arbitre</option>
+                    <option th:each="utilisateur : ${utilisateurs}"
+                            th:value="${utilisateur.id_user}"
+                            th:text="${utilisateur.prenom} + ' ' + ${utilisateur.nom}">
+                    </option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Créer</button>
+        </form>
+    </div>
+
 </div>
 </body>
 </html>
