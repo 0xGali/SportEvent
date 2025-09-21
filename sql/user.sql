@@ -1,0 +1,2 @@
+CREATE USER eventadmin WITH LOGIN PASSWORD 'admin';
+GRANT CONNECT ON DATABASE "SportEvent" TO eventadmin;

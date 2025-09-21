@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<nav>
+    <div>
+        <div>
+            <a href=".">Retour à l'accueil</a>
+        </div>
+    </div>
+</nav>
+
+
+<div>
+    <h2>Liste des Evenements</h2>
+    <div>
+        <table>
+            <thead>
+            <tr>
+                <th>Id_evenement</th>
+                <th>Libelle</th>
+                <th>Date Evenement</th>
+                <th>Arbitre</th>
+                <th>Voir</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${evenements.empty}">
+                <td colspan="3">Aucun employée en base de données</td>
+            </tr>
+            <tr th:each="evenement: ${evenements}">
+                <td><span th:text="${evenement.id_event}"> Id </span></td>
+                <td><span th:text="${evenement.libelle}"> Libelle </span></td>
+                <td><span th:text="${evenement.date_event}"> Date </span></td>
+                <td>
+                <span th:if="${evenement.arbitre != null}" th:text="${evenement.arbitre.prenom}+' '+${evenement.arbitre.nom}">Arbitre</span>
+                <span th:unless="${evenement.arbitre != null}"></span>
+                </td>
+                <td><a th:href="${'/evenement/'+evenement.id_event}">Voir</a> </td>
+            </tr>
+            </tbody>
+        </table>
+        <button onclick="window.location.href = '/addEvenementForm';">+</button>
+    </div>
+</div>
+</body>
+</html>

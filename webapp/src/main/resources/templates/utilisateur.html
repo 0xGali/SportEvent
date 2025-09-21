@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail utilisateur</title>
+</head>
+<body>
+<nav>
+    <div>
+        <a href="/">Retour à l'accueil</a>
+    </div>
+</nav>
+<div>
+    <div th:if="${utilisateur == null}">
+        L'utilisateur que vous cherchez n'existe pas.
+    </div>
+    <div th:unless="${utilisateur == null}">
+        <h2 th:text="${utilisateur.prenom + ' ' + utilisateur.nom}"></h2>
+    </div>
+</div>
+</body>
+</html>

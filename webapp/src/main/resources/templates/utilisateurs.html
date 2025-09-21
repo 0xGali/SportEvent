@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<nav>
+    <div>
+        <div>
+            <a href=".">Retour à l'accueil</a>
+        </div>
+    </div>
+</nav>
+
+
+<div>
+    <h2>Liste des Utilisateurs</h2>
+    <div>
+        <table>
+            <thead>
+            <tr>
+                <th>Id_user</th>
+                <th>Prenom</th>
+                <th>Nom</th>
+                <th>Voir</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${utilisateurs.empty}">
+                <td colspan="3">Aucun employée en base de données</td>
+            </tr>
+            <tr th:each="utilisateur: ${utilisateurs}">
+                <td><span th:text="${utilisateur.id_user}"> Id </span></td>
+                <td><span th:text="${utilisateur.prenom}"> Prenom </span></td>
+                <td><span th:text="${utilisateur.nom}"> Nom </span></td>
+                <td><a th:href="${'/utilisateur/'+utilisateur.id_user}">Voir</a> </td>
+            </tr>
+            </tbody>
+        </table>
+        <button onclick="window.location.href = '/addUtilisateurForm';">+</button>
+    </div>
+</div>
+</body>
+</html>
